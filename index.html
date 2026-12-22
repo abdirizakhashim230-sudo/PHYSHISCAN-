@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <meta name="description" content="A private, local-first phishing and scam message checker.">
+    <title>PhishyScan — Check before you trust</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="theme.css">
+    <script src="engine.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#page-title" aria-label="PhishyScan home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M16 3.5 27 8v7.4c0 6.1-4.4 10.8-11 13.1C9.4 26.2 5 21.5 5 15.4V8l11-4.5Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="m11.5 16 3 3 6-7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="brand-name">Phishy<span>Scan</span></span>
+        </a>
+        <div class="topbar-actions">
+          <button class="history-button" id="history-button" type="button" aria-controls="history-panel" aria-expanded="false">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10a6.5 6.5 0 1 0 2-4.7L3.5 7.2M3.5 3.5v3.7h3.7M10 6.5V10l2.5 1.5"/></svg>
+            History
+          </button>
+          <div class="privacy-chip"><span class="privacy-dot"></span> Private by design</div>
+        </div>
+      </header>
+
+      <main>
+        <section class="intro" aria-labelledby="page-title">
+          <div class="eyebrow"><span class="eyebrow-line"></span> YOUR LOCAL SCAM CHECKER</div>
+          <h1 id="page-title">A second look can<br><span>save you a lot.</span></h1>
+          <p class="intro-copy">Check a suspicious link or message for common phishing and scam warning signs. Your text stays in this browser.</p>
+          <div class="mascot-note">
+            <svg class="mascot" viewBox="0 0 64 64" role="img" aria-label="A friendly purple scan buddy">
+              <path d="M32 6c-13 0-23 10-23 23v17c0 7 6 12 13 12h20c7 0 13-5 13-12V29C55 16 45 6 32 6Z" fill="#A78BFA"/>
+              <path d="M20 31a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm24 0a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" fill="#20143E"/>
+              <path d="M24 39c2 4 5 6 8 6s6-2 8-6" fill="none" stroke="#20143E" stroke-linecap="round" stroke-width="3"/>
+              <path d="M32 6V2m-3 0h6" fill="none" stroke="#A78BFA" stroke-linecap="round" stroke-width="3"/>
+              <path d="m52 13 2-4m-5 1 5 2" fill="none" stroke="#FFD166" stroke-linecap="round" stroke-width="2"/>
+            </svg>
+            <span><strong>Byte says:</strong> trust your gut, check the link!</span>
+            <span class="mascot-sparkle" aria-hidden="true">✦</span>
+          </div>
+        </section>
+
+        <section class="workspace" aria-label="Scam checker">
+          <div class="checker-card">
+            <div class="card-heading">
+              <div>
+                <span class="step-label">THE CHECK</span>
+                <h2>What would you like to check?</h2>
+              </div>
+              <span class="local-badge"><span aria-hidden="true">⌂</span> Runs locally</span>
+            </div>
+
+            <div class="input-tabs" role="group" aria-label="Content type">
+              <button class="tab-button is-active" type="button" data-kind="message" aria-pressed="true">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.5h14v9H9l-4 3v-3H3v-9Z"/></svg>
+                Message
+              </button>
+              <button class="tab-button" type="button" data-kind="url" aria-pressed="false">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8.2 11.8 6.7 13.3a3 3 0 0 1-4.2-4.2l3-3a3 3 0 0 1 4.2 0M11.8 8.2l1.5-1.5a3 3 0 0 1 4.2 4.2l-3 3a3 3 0 0 1-4.2 0M7 13l6-6"/></svg>
+                Link
+              </button>
+              <button class="tab-button" type="button" data-kind="email" aria-pressed="false">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4" width="15" height="12" rx="2"/><path d="m3 5 7 5.5L17 5"/></svg>
+                Email
+              </button>
+            </div>
+
+            <label class="sr-only" for="content-input">Paste a suspicious link, email, text, or chat message</label>
+            <textarea id="content-input" maxlength="20000" spellcheck="false" placeholder="Paste a suspicious email, text, chat message, or link here…"></textarea>
+            <div class="input-meta">
+              <span id="input-hint">Tip: include the full message and any links for a more useful check.</span>
+              <span id="character-count">0 / 20,000</span>
+            </div>
+
+            <div class="form-actions">
+              <button class="text-button" id="sample-button" type="button">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.5h7l3 3v10H5v-13ZM12 3.5v3h3M7.5 10h5M7.5 13h5"/></svg>
+                Try a sample
+              </button>
+              <div class="primary-actions">
+                <button class="clear-button" id="clear-button" type="button">Clear</button>
+                <button class="analyze-button" id="analyze-button" type="button">
+                  Check for scams
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg>
+                </button>
+              </div>
+            </div>
+            <p class="input-error" id="input-error" role="alert" hidden></p>
+          </div>
+
+          <aside class="privacy-note">
+            <span class="privacy-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none"><rect x="4" y="8.5" width="12" height="9" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 8.5V6a3.5 3.5 0 0 1 7 0v2.5M10 12v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </span>
+            <p><strong>Your privacy matters.</strong> Analysis happens on this device. PhishyScan does not open links or send your text to a server.</p>
+          </aside>
+
+          <section class="results-card" id="results" aria-labelledby="results-title" aria-live="polite">
+            <div class="empty-state" id="empty-state">
+              <div class="empty-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none"><circle cx="21" cy="21" r="13" stroke="currentColor" stroke-width="2"/><path d="m31 31 9 9M16 21h10M21 16v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </div>
+              <h2 id="results-title">Your results will appear here</h2>
+              <p>Paste a link or message above, then run a check to see the verdict and the reasons behind it.</p>
+            </div>
+            <div class="result-content" id="result-content" hidden></div>
+          </section>
+        </section>
+
+        <section class="how-it-works" aria-label="How PhishyScan works">
+          <div><span class="how-number">01</span><p><strong>Paste it in</strong><br>Links, emails, texts, or chat messages.</p></div>
+          <div><span class="how-number">02</span><p><strong>See the signals</strong><br>Clear, explainable checks—not a black box.</p></div>
+          <div><span class="how-number">03</span><p><strong>Choose your next step</strong><br>Practical guidance based on the findings.</p></div>
+        </section>
+
+        <aside class="history-panel" id="history-panel" aria-label="Scan history"></aside>
+      </main>
+
+      <footer class="footer">
+        <span>PhishyScan <span class="footer-separator">·</span> Local-first protection</span>
+        <span class="footer-disclaimer">A warning-sign check, not a guarantee of safety.</span>
+      </footer>
+    </div>
+  </body>
+</html>
