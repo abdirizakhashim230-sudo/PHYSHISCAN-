@@ -1,35 +1,65 @@
 # PhishyScan
 
-PhishyScan is a dependency-free, local-first web app for checking pasted links, emails, texts, and chat messages for common scam warning signs.
+**Check before you trust.**
 
-## Run it
+PhishyScan is a small, privacy-first web app that helps people take a second look at suspicious links, emails, text messages, and chat messages. It highlights common phishing and scam warning signs and explains why each one may be concerning.
 
-Open `index.html` in a modern browser. No install, account, server, or internet connection is required. The analyzer runs in the browser; it does not open pasted links or send the text anywhere.
+The app is designed to help people pause and verify a message before they click a link, share information, or send money. It is an educational warning-sign checker, not a security product that can guarantee a message is safe.
 
-For the most reliable local-server experience, start a simple static server from this folder:
+## What it checks
+
+- **Links:** URL format, IP-address hosts, shortened links, encoded domain names, unusual ports, complex addresses, and possible impersonation of a small set of familiar brands.
+- **Messages:** urgency, threats, requests for passwords or verification codes, payment requests, unexpected prizes, remote-access requests, and suspicious links in the text.
+- **Emails:** differences between the `From` and `Reply-To` addresses, and SPF, DKIM, or DMARC results when those results are included in the pasted headers.
+
+Results include a rule-based risk score, the signals that affected it, practical next steps, and checks that could not be completed.
+
+## Privacy by design
+
+Analysis runs in your browser. PhishyScan does not open submitted links or send the text to a server. Recent results are stored in the browser's local storage on your device, where you can review or clear them.
+
+## How it works
+
+PhishyScan uses explainable JavaScript rules rather than a trained AI model or a remote threat-intelligence service. It has no runtime dependencies, account requirement, or backend.
+
+The main project files are:
+
+- `index.html` - the app page and input controls
+- `app.js` - the user interface, report display, and local history
+- `engine.js` - the local link, message, and email checks
+- `styles.css` and `theme.css` - the visual design
+- `tests/engine.test.js` - regression tests for the analyzer
+- `build-site.js` and `netlify.toml` - the static-site build and Netlify settings
+
+## Run locally
+
+Open `index.html` in a modern browser, or start a local static server from the project folder:
 
 ```powershell
 python -m http.server 8080
 ```
 
-Then visit `http://localhost:8080`.
+Then open <http://localhost:8080>.
 
-## Current checks and limitations
-
-PhishyScan uses explainable local rules to check message pressure tactics, requests for sensitive information or payments, email From/Reply-To differences, supplied SPF/DKIM/DMARC results, and URL indicators such as IP addresses, shortened links, encoded domains, unusual ports, and possible brand impersonation. These checks are heuristics: brand-domain recognition is a small built-in list, and a warning or clean result is not proof either way.
-
-It does not contact websites, validate TLS certificates, follow redirects, resolve DNS, check live reputation or domain age, or independently verify email authentication. Email authentication is only interpreted when results are included in the pasted headers; those results are not verified. Checks that cannot run offline are marked as unavailable in the report. The score is a rule-based signal, not a probability or a guarantee of safety.
-
-Run the local rule tests with Node.js:
+To run the analyzer tests, install Node.js 22 or later and run:
 
 ```powershell
 node --test tests/engine.test.js
 ```
 
-## Publish the website
+## Limitations
 
-The website is static and needs no server at runtime. Netlify is configured in `netlify.toml` to run the analyzer tests and publish only the website files.
+The checks are heuristics, not proof of maliciousness or safety. A low score or "No known risk" result does not guarantee that a message is legitimate. Brand recognition uses a small built-in list and can miss unfamiliar brands or legitimate regional domains.
 
-To publish it, sign in to Netlify, choose **Add new site → Import an existing project**, connect GitHub, and select `abdirizakhashim230-sudo/PHYSHISCAN-` on the `main` branch. Netlify will build and publish the site, then provide a public `*.netlify.app` URL. Future pushes to `main` will trigger new deployments. If GitHub asks which repositories Netlify may access, grant access only to this repository.
+PhishyScan does not inspect page contents, follow redirects, resolve DNS, check live reputation or domain age, validate TLS certificates, or independently verify email authentication. Supplied authentication results are only interpreted as pasted; they are not authenticated by PhishyScan.
 
-`PhishyScan-Website.zip` contains only the website files and can also be uploaded to [Netlify Drop](https://app.netlify.com/drop). An unclaimed Drop preview is temporary and password-protected; claim it in Netlify to make it publicly accessible.
+## Publish with Netlify
+
+The Netlify build runs the analyzer tests and publishes only the website files. To deploy from GitHub:
+
+1. Sign in to Netlify and choose **Add new site > Import an existing project**.
+2. Connect GitHub and select `abdirizakhashim230-sudo/PHYSHISCAN-` on the `main` branch.
+3. If asked, allow Netlify to access only this repository.
+4. Deploy. Netlify will provide a public `*.netlify.app` URL and redeploy on future pushes to `main`.
+
+`PhishyScan-Website.zip` contains the website files for [Netlify Drop](https://app.netlify.com/drop). A Drop preview must be claimed in Netlify to keep it available and remove its temporary access protection.
