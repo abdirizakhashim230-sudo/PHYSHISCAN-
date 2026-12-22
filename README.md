@@ -28,12 +28,8 @@ node --test tests/engine.test.js
 
 ## Publish the website
 
-The website is a static site with no build step or server dependency. The GitHub Actions workflow runs the analyzer tests and publishes only the website files to GitHub Pages whenever `main` is updated.
+The website is static and needs no server at runtime. Netlify is configured in `netlify.toml` to run the analyzer tests and publish only the website files.
 
-Enable GitHub Pages in the repository settings under **Settings → Pages**, choosing **GitHub Actions** as the build and deployment source. The public site will then be available at:
+To publish it, sign in to Netlify, choose **Add new site → Import an existing project**, connect GitHub, and select `abdirizakhashim230-sudo/PHYSHISCAN-` on the `main` branch. Netlify will build and publish the site, then provide a public `*.netlify.app` URL. Future pushes to `main` will trigger new deployments. If GitHub asks which repositories Netlify may access, grant access only to this repository.
 
-<https://abdirizakhashim230-sudo.github.io/PHYSHISCAN-/>
-
-`PhishyScan-Website.zip` contains only the website files and can also be uploaded to [Netlify Drop](https://app.netlify.com/drop).
-
-An unclaimed Netlify Drop preview is password-protected and expires after one hour. Sign in to Netlify and claim the site to keep it online and make it accessible without the temporary password.
+`PhishyScan-Website.zip` contains only the website files and can also be uploaded to [Netlify Drop](https://app.netlify.com/drop). An unclaimed Drop preview is temporary and password-protected; claim it in Netlify to make it publicly accessible.
