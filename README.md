@@ -33,13 +33,13 @@ The main project files are:
 
 ## Run locally
 
-Open `index.html` in a modern browser, or start a local static server from the project folder:
+From the project folder, start a local static server:
 
 ```powershell
 python -m http.server 8080
 ```
 
-Then open <http://localhost:8080>.
+Then open <http://localhost:8080> in your browser. This address works while the server is running on your computer.
 
 To run the analyzer tests, install Node.js 22 or later and run:
 
@@ -55,11 +55,4 @@ PhishyScan does not inspect page contents, follow redirects, resolve DNS, check 
 
 ## Publish with Netlify
 
-The Netlify build runs the analyzer tests and publishes only the website files. To deploy from GitHub:
-
-1. Sign in to Netlify and choose **Add new site > Import an existing project**.
-2. Connect GitHub and select `abdirizakhashim230-sudo/PHYSHISCAN-` on the `main` branch.
-3. If asked, allow Netlify to access only this repository.
-4. Deploy. Netlify will provide a public `*.netlify.app` URL and redeploy on future pushes to `main`.
-
-`PhishyScan-Website.zip` contains the website files for [Netlify Drop](https://app.netlify.com/drop). A Drop preview must be claimed in Netlify to keep it available and remove its temporary access protection.
+Visit the published website: <https://frolicking-cannoli-4b2a4b.netlify.app/>
